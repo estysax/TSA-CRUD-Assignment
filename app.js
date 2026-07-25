@@ -40,6 +40,41 @@ app.get("/get-all-students", (req, res) => {
     })
 })
 
+app.get("/get-one-student/:slug", (req, res) => {
+     const idx= students.find((s) => s.id === +req.params.slug)
+     if (!idx){
+        return res.status(404).json({
+        message: "user not found",
+     })}
+     return res.status(200).json(idx);
+});
+
+app.put("/update-one-student/:slug", (req, res) =>{
+    const id = Number(req.params.slug);
+    const {firstname, course, level, gender} = req.body;
+    const idx = students.findIndex( (student)=> student.id === id );
+    students[idx] = {
+        ...students[idx],
+        firstname, course, level, gender
+    } 
+    if (idx === -1){
+        return res.status(404).json({
+        message: "user not found",
+    })} 
+    return res.status(201).json({message:"user updated successfully", updated:idx})
+})
+
+app.delete("/delete-one-student/:id", (req, res) =>{
+    const cut = Number(req.params.id);
+    const idx = students.findIndex((recognize) => recognize.id === cut);
+    const deletedItem = students.splice(idx, 1);
+    return res.status(200).json({
+        message: "user deleted successfully", deleted:deletedItem})
+} )
+
+
+
+
 
 
 
